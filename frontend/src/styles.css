@@ -1,0 +1,462 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #6956e8;
+  --primary-dark: #5140c9;
+  --secondary: #8b5cf6;
+  --ink: #20213a;
+  --muted: #8589a5;
+  --paper: #f6f7fc;
+  --card: #ffffff;
+  --line: #e9eaf3;
+
+  --todo: #64748b;
+  --progress: #3b82f6;
+  --review: #f59e0b;
+  --done: #10b981;
+
+  --internal: #fff5d9;
+  --danger: #e5484d;
+
+  --shadow: 0 8px 30px rgba(40, 35, 90, .06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+/* HEADER */
+
+header {
+  min-height: 76px;
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 3px 15px rgba(30, 30, 70, .03);
+}
+
+header strong {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--primary);
+  margin-right: 20px;
+}
+
+header select {
+  min-width: 150px;
+}
+
+header button {
+  margin-left: auto;
+}
+
+/* INPUTS */
+
+input, select, button {
+  font: inherit;
+  border-radius: 9px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  outline: none;
+  transition: all .2s ease;
+}
+
+input, select {
+  background: #fff;
+  color: var(--ink);
+}
+
+input:focus, select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(105, 86, 232, .12);
+}
+
+input::placeholder {
+  color: #a6a9bb;
+}
+
+button {
+  background: #f2f0ff;
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+button:hover {
+  background: var(--primary);
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 15px rgba(105, 86, 232, .2);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* SIGN IN PAGE */
+
+.signin {
+  width: min(420px, calc(100% - 32px));
+  margin: 12vh auto;
+  padding: 42px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+  background: white;
+  border: 1px solid #eeeafd;
+  border-radius: 22px;
+  box-shadow: 0 20px 65px rgba(65, 50, 140, .12);
+  position: relative;
+}
+
+.signin::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 7px;
+  top: 0;
+  left: 0;
+  border-radius: 22px 22px 0 0;
+  background: linear-gradient(90deg, #6956e8, #a855f7, #ec4899);
+}
+
+.signin h1 {
+  margin: 5px 0 12px;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  text-align: center;
+  background: linear-gradient(120deg, #5140c9, #a855f7);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.signin input, .signin select {
+  width: 100%;
+  min-height: 48px;
+}
+
+.signin button {
+  min-height: 48px;
+  color: white;
+  background: linear-gradient(120deg, #6956e8, #8b5cf6);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.signin button:hover {
+  background: linear-gradient(120deg, #5140c9, #7c3aed);
+}
+
+.signin [role="alert"] {
+  text-align: center;
+  margin: 0;
+}
+
+/* MAIN DASHBOARD */
+
+main {
+  padding: 30px 32px;
+  max-width: 1800px;
+  margin: auto;
+}
+
+main > input {
+  width: min(350px, 100%);
+  margin: 12px 0 20px;
+  min-height: 44px;
+}
+
+.summary {
+  display: inline-flex;
+  align-items: center;
+  padding: 13px 22px;
+  margin: 0 0 18px;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #eeeaff, #f2eaff);
+  color: #6651d9;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+/* TASK CREATION FORM */
+
+main > form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0 25px;
+  padding: 18px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+main > form input[name="title"] {
+  flex: 1;
+  min-width: 180px;
+}
+
+label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #646982;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--primary);
+  width: 16px;
+  height: 16px;
+}
+
+/* KANBAN BOARD */
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(220px, 1fr));
+  gap: 18px;
+  align-items: start;
+  overflow-x: auto;
+  padding-bottom: 20px;
+}
+
+.board section {
+  min-width: 220px;
+  min-height: 350px;
+  padding: 16px;
+  background: #f0f1f8;
+  border: 1px solid #e8e9f2;
+  border-radius: 15px;
+}
+
+.board section:nth-child(1) {
+  border-top: 4px solid var(--todo);
+}
+
+.board section:nth-child(2) {
+  border-top: 4px solid var(--progress);
+}
+
+.board section:nth-child(3) {
+  border-top: 4px solid var(--review);
+}
+
+.board section:nth-child(4) {
+  border-top: 4px solid var(--done);
+}
+
+.board h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 16px;
+}
+
+.board section:nth-child(1) h2 {
+  color: var(--todo);
+}
+
+.board section:nth-child(2) h2 {
+  color: var(--progress);
+}
+
+.board section:nth-child(3) h2 {
+  color: #c17b00;
+}
+
+.board section:nth-child(4) h2 {
+  color: var(--done);
+}
+
+.board h2 small {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 27px;
+  height: 27px;
+  padding: 0 7px;
+  border-radius: 8px;
+  background: white;
+  font-size: 12px;
+}
+
+/* TASK CARDS */
+
+.card {
+  width: 100%;
+  display: block;
+  text-align: left;
+  margin-bottom: 12px;
+  padding: 16px;
+  background: white;
+  border: 1px solid #e9eaf2;
+  border-radius: 12px;
+  color: var(--ink);
+  box-shadow: 0 3px 10px rgba(35, 35, 70, .035);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.card:hover {
+  background: white;
+  color: var(--primary);
+  border-color: #b9adff;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.card small {
+  display: block;
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.card.internal {
+  background: var(--internal);
+  border-color: #f6dfa0;
+}
+
+.card.internal:hover {
+  background: #fff0c2;
+  color: #936300;
+}
+
+/* TASK DETAILS PANEL */
+
+aside {
+  margin-top: 24px;
+  padding: 26px;
+  background: white;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--primary);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+aside h2 {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+}
+
+aside h3 {
+  margin-top: 25px;
+  padding-bottom: 10px;
+  font-size: 15px;
+  border-bottom: 1px solid var(--line);
+  color: var(--primary);
+}
+
+aside form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+aside input {
+  min-width: 130px;
+}
+
+aside input[name="note"],
+aside input[name="body"] {
+  flex: 1;
+}
+
+aside > p:not([role="alert"]) {
+  padding: 12px;
+  background: #f8f8fc;
+  border-radius: 9px;
+}
+
+aside > p.internal {
+  background: var(--internal);
+}
+
+aside select {
+  min-width: 170px;
+  margin-bottom: 12px;
+}
+
+aside > p button {
+  margin: 3px;
+}
+
+/* ALERTS */
+
+[role="alert"] {
+  color: var(--danger);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+  .board {
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+  }
+
+  main {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  header strong {
+    width: 100%;
+  }
+
+  header button {
+    margin-left: 0;
+  }
+
+  main {
+    padding: 16px;
+  }
+
+  .board {
+    grid-template-columns: 1fr;
+  }
+
+  .signin {
+    padding: 28px 22px;
+    margin-top: 8vh;
+  }
+
+  aside {
+    padding: 18px;
+  }
+}
